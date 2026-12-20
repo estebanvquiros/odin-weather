@@ -1,0 +1,99 @@
+#current-conditions-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4);
+  padding: var(--size-4);
+
+  border: var(--border-default);
+  border-radius: var(--radius-default);
+  background-color: var(--gray-0);
+}
+
+/* --- Location Conditions Section --- */
+#location-conditions-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--size-4);
+}
+
+#location-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-1);
+}
+
+#location {
+  font-size: var(--font-size-3);
+  line-height: 1;
+}
+
+#conditions {
+  color: var(--gray-7);
+}
+
+#weather-icon-box {
+  display: flex;
+  width: var(--size-8);
+  height: var(--size-8);
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+
+  background-color: var(--gray-2);
+  color: var(--color-primary);
+  border: var(--border-default);
+  border-radius: var(--radius-default);
+}
+
+#weather-icon-box svg {
+  width: var(--size-7);
+  height: var(--size-7);
+  fill: currentColor;
+}
+
+/* --- Temperature Section --- */
+
+#temperature-section {
+  padding-block: var(--size-4);
+  border-top: var(--border-default);
+  border-bottom: var(--border-default);
+}
+
+#temperature {
+  font-size: var(--font-size-8);
+  font-weight: var(--font-weight-7);
+  line-height: 1;
+}
+
+/* --- Variables Section --- */
+
+#variables-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--size-3);
+  width: 100%;
+}
+
+#variables-section div {
+  min-width: 0;
+  padding: var(--size-3);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-1);
+
+  background-color: var(--gray-2);
+  border: var(--border-default);
+  border-radius: var(--radius-default);
+}
+
+/* Labels */
+#variables-section p:first-child {
+  font-size: var(--font-size-0);
+}
+
+/* Variables */
+#variables-section p:nth-child(2) {
+  font-weight: var(--font-weight-5);
+}

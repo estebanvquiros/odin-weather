@@ -1,0 +1,47 @@
+@import "open-props/style";
+
+:root {
+  --font-size-sm: 0.875rem;
+  --container-max-width: 35rem;
+
+  --border-default: var(--border-size-1) solid var(--gray-4);
+  --radius-default: var(--radius-2);
+
+  --color-primary: var(--cyan-10);
+  --font-color-white: var(--gray-0);
+  --font-color-black: var(--gray-8);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+  color: var(--font-color-black);
+  background-color: var(--gray-1);
+}
+
+#app {
+  width: 100%;
+  max-width: var(--container-max-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-inline: var(--size-6);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--size-5);
+}
+
+button,
+input {
+  border-radius: var(--radius-2);
+}
+
+button {
+  border: none;
+  font-weight: var(--font-weight-5);
+}

@@ -1,5 +1,7 @@
 import "../styles/reset.css";
 import "../styles/global.css";
+import "../styles/header.css";
+import "../styles/current-conditions.css";
 import { bindEvents } from "./view/weatherView.js";
 import { onSearch, onUnitsChange } from "./controller/weatherController.js";
 
