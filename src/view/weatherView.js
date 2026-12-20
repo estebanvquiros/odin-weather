@@ -52,7 +52,7 @@ function renderWeatherData(data, units) {
     : "--";
 
   dom.weather.feelslike.textContent = Number.isFinite(data.feelslike)
-    ? `${Math.round(data.temperature)}${tempUnit}`
+    ? `${Math.round(data.feelslike)}${tempUnit}`
     : "--";
 
   dom.weather.windspeed.textContent = Number.isFinite(data.windspeed)
