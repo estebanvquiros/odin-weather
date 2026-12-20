@@ -13,6 +13,7 @@ const dom = {
     windspeed: document.querySelector("#windspeed"),
     humidity: document.querySelector("#humidity"),
     feelslike: document.querySelector("#feelslike"),
+    icon: document.querySelector("#weather-icon-box"),
   },
   containers: {
     currentConditions: document.querySelector("#current-conditions-container"),
@@ -33,8 +34,9 @@ function bindEvents({ onSearch, onUnitsChange }) {
 }
 
 function renderWeatherData(data, units) {
+  
+  // Weather units
   const isMetric = units === "metric";
-
   const tempUnit = isMetric ? "°C" : "°F";
   const speedUnit = isMetric ? "km/h" : "mph";
 
@@ -59,7 +61,25 @@ function renderWeatherData(data, units) {
     ? `${Math.round(data.windspeed)} ${speedUnit}`
     : "--";
 
-  dom.containers.currentConditions.hidden = false;
+    // Helpers
+    dom.containers.currentConditions.hidden = false;
+    renderWeatherIcon(data.icon);
+}
+
+async function renderWeatherIcon(iconName) {
+  try {
+    const iconModule = await import(`../assets/icons/${iconName}.svg`); 
+    console.log(iconModule.default);
+
+    const iconElement = document.createElement("img");
+    iconElement.src = iconModule.default;
+    dom.weather.icon.replaceChildren(iconElement);
+
+    console.log(iconElement);
+  } catch {
+    console.error("Cannot find a icon for current weather conditions");
+    dom.weather.icon.replaceChildren();
+  }
 }
 
 function renderActiveWeatherUnits(currentWeatherUnits) {

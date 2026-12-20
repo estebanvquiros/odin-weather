@@ -12,6 +12,7 @@ async function getWeatherData(location) {
     humidity: jsonData.currentConditions?.humidity ?? null,
     windspeed: jsonData.currentConditions?.windspeed ?? null,
     pressure: jsonData.currentConditions?.pressure ?? null,
+    icon: jsonData.currentConditions?.icon ?? null,
   };
 }
 

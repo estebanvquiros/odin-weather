@@ -32,6 +32,10 @@
   color: var(--gray-7);
 }
 
+#weather-icon-box:empty {
+  display: none;
+}
+
 #weather-icon-box {
   display: flex;
   width: var(--size-8);
@@ -41,15 +45,14 @@
   flex-shrink: 0;
 
   background-color: var(--gray-2);
-  color: var(--color-primary);
   border: var(--border-default);
   border-radius: var(--radius-default);
+  /* padding: var(--size-1); */
 }
 
-#weather-icon-box svg {
-  width: var(--size-7);
-  height: var(--size-7);
-  fill: currentColor;
+#weather-icon-box img {
+  width: 2.35rem;
+  height: 2.35rem;
 }
 
 /* --- Temperature Section --- */
