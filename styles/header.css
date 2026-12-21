@@ -96,3 +96,14 @@
 #search-button:active {
   background-color: var(--color-primary-11);
 }
+
+/* --- Error Message --- */
+
+#error-container {
+  padding: var(--size-3) var(--size-4);
+  background-color: var(--red-1);
+  border: var(--border-size-1) solid var(--red-4);
+  border-radius: var(--radius-default);
+  color: var(--red-11);
+  font-size: var(--font-size-sm);
+}

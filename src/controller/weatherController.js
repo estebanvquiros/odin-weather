@@ -9,14 +9,19 @@ import { convertToImperial } from "../utils/weatherUnitsConverter.js";
 import {
   renderActiveWeatherUnits,
   renderWeatherData,
+  showErrorMessage,
 } from "../view/weatherView.js";
 
 async function onSearch(location) {
   if (!location) return;
 
-  const weatherData = await getWeatherData(location);
-  setCurrentWeatherData(weatherData);
-  updateWeatherView(weatherData);
+  try {
+    const weatherData = await getWeatherData(location);
+    setCurrentWeatherData(weatherData);
+    updateWeatherView(weatherData);
+  } catch (error) {
+    showErrorMessage(error.message);
+  }
 }
 
 function onUnitsChange(newWeatherUnits) {

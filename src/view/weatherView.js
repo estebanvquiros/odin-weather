@@ -18,6 +18,10 @@ const dom = {
   containers: {
     currentConditions: document.querySelector("#current-conditions-container"),
   },
+  error: {
+    container: document.querySelector("#error-container"),
+    message: document.querySelector("#error-message"),
+  },
 };
 
 function bindEvents({ onSearch, onUnitsChange }) {
@@ -34,7 +38,6 @@ function bindEvents({ onSearch, onUnitsChange }) {
 }
 
 function renderWeatherData(data, units) {
-  
   // Weather units
   const isMetric = units === "metric";
   const tempUnit = isMetric ? "°C" : "°F";
@@ -61,14 +64,15 @@ function renderWeatherData(data, units) {
     ? `${Math.round(data.windspeed)} ${speedUnit}`
     : "--";
 
-    // Helpers
-    dom.containers.currentConditions.hidden = false;
-    renderWeatherIcon(data.icon);
+  // Helpers
+  hideErrorMessage();
+  dom.containers.currentConditions.hidden = false;
+  renderWeatherIcon(data.icon);
 }
 
 async function renderWeatherIcon(iconName) {
   try {
-    const iconModule = await import(`../assets/icons/${iconName}.svg`); 
+    const iconModule = await import(`../assets/icons/${iconName}.svg`);
     console.log(iconModule.default);
 
     const iconElement = document.createElement("img");
@@ -90,4 +94,19 @@ function renderActiveWeatherUnits(currentWeatherUnits) {
   });
 }
 
-export { bindEvents, renderWeatherData, renderActiveWeatherUnits };
+function showErrorMessage(message) {
+  dom.containers.currentConditions.hidden = true;
+  dom.error.message.textContent = message;
+  dom.error.container.hidden = false;
+}
+
+function hideErrorMessage() {
+  dom.error.container.hidden = true;
+}
+
+export {
+  bindEvents,
+  renderWeatherData,
+  renderActiveWeatherUnits,
+  showErrorMessage,
+};
