@@ -7,7 +7,10 @@
   --border-default: var(--border-size-1) solid var(--gray-4);
   --radius-default: var(--radius-2);
 
-  --color-primary: var(--cyan-10);
+  --color-primary-10: var(--cyan-10);
+  --color-primary-9: var(--cyan-9);
+  --color-primary-11: var(--cyan-11);
+
   --font-color-white: var(--gray-0);
   --font-color-black: var(--gray-8);
 }
@@ -44,4 +47,5 @@ input {
 button {
   border: none;
   font-weight: var(--font-weight-5);
+  cursor: pointer;
 }

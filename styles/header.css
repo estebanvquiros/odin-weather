@@ -20,8 +20,8 @@
   align-items: center;
   flex-shrink: 0;
   border-radius: var(--radius-2);
-  background-color: var(--cyan-10);
-  color: white;
+  background-color: var(--color-primary-10);
+  color: var(--font-color-white);
 }
 
 #logo svg {
@@ -57,7 +57,7 @@
 #weather-units-selector > button.active {
   background-color: var(--gray-0);
   border-color: var(--gray-4);
-  color: var(--color-primary);
+  color: var(--color-primary-10);
 }
 
 /* --- Search Form --- */
@@ -85,6 +85,14 @@
 #search-button {
   padding-inline: var(--size-5);
   padding-block: var(--size-2);
-  background-color: var(--cyan-10);
+  background-color: var(--color-primary-10);
   color: var(--font-color-white);
+}
+
+#search-button:hover {
+  background-color: var(--color-primary-9);
+}
+
+#search-button:active {
+  background-color: var(--color-primary-11);
 }
