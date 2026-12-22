@@ -2,9 +2,11 @@ const dom = {
   search: {
     form: document.querySelector("#location-form"),
     input: document.querySelector("#location-input"),
+    button: document.querySelector("#search-button"),
   },
   units: {
     selector: document.querySelector("#weather-units-selector"),
+    buttons: document.querySelectorAll("[data-units"),
   },
   weather: {
     location: document.querySelector("#location"),
@@ -21,6 +23,10 @@ const dom = {
   error: {
     container: document.querySelector("#error-container"),
     message: document.querySelector("#error-message"),
+  },
+  loading: {
+    container: document.querySelector("#loading-container"),
+    spinner: document.querySelector("#spinner"),
   },
 };
 
@@ -104,9 +110,25 @@ function hideErrorMessage() {
   dom.error.container.hidden = true;
 }
 
+function setLoadingStatus(isLoading) {
+  dom.search.input.disabled = isLoading;
+  dom.search.button.disabled = isLoading;
+  dom.units.buttons.forEach((button) => (button.disabled = isLoading));
+
+  if (isLoading) {
+    hideErrorMessage();
+    dom.containers.currentConditions.hidden = true;
+    dom.loading.container.hidden = false;
+    dom;
+  } else {
+    dom.loading.container.hidden = true;
+  }
+}
+
 export {
   bindEvents,
   renderWeatherData,
   renderActiveWeatherUnits,
   showErrorMessage,
+  setLoadingStatus,
 };

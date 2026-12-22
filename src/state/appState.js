@@ -10,6 +10,10 @@ function setCurrentWeatherData(currentWeatherData) {
   appState.weatherData = currentWeatherData;
 }
 
+function clearCurrentWeatheData() {
+  appState.weatherData = null;
+}
+
 function getCurrentWeatherData() {
   return appState.weatherData;
 }
@@ -32,4 +36,5 @@ export {
   setCurrentWeatherUnits,
   setCurrentWeatherData,
   getCurrentWeatherData,
+  clearCurrentWeatheData,
 };

@@ -1,5 +1,6 @@
 import { getWeatherData } from "../service/weatherService.js";
 import {
+  clearCurrentWeatheData,
   getCurrentWeatherData,
   getCurrentWeatherUnits,
   setCurrentWeatherData,
@@ -9,6 +10,7 @@ import { convertToImperial } from "../utils/weatherUnitsConverter.js";
 import {
   renderActiveWeatherUnits,
   renderWeatherData,
+  setLoadingStatus,
   showErrorMessage,
 } from "../view/weatherView.js";
 
@@ -16,11 +18,15 @@ async function onSearch(location) {
   if (!location) return;
 
   try {
+    setLoadingStatus(true);
     const weatherData = await getWeatherData(location);
     setCurrentWeatherData(weatherData);
     updateWeatherView(weatherData);
   } catch (error) {
+    clearCurrentWeatheData();
     showErrorMessage(error.message);
+  } finally {
+    setLoadingStatus(false);
   }
 }
 
