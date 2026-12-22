@@ -2,7 +2,10 @@ import { fetchWeatherData } from "../api/weatherApi.js";
 
 async function getWeatherData(location) {
   const jsonData = await fetchWeatherData(location);
-  if (!jsonData) return null;
+
+  if (!jsonData?.currentConditions) {
+    throw new Error("Incomplete weather data received.");
+  }
 
   return {
     location: jsonData.resolvedAddress ?? null,
