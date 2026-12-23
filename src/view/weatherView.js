@@ -16,6 +16,8 @@ const dom = {
     humidity: document.querySelector("#humidity"),
     feelslike: document.querySelector("#feelslike"),
     icon: document.querySelector("#weather-icon-box"),
+    temperatureMax: document.querySelector("#temperature-max"),
+    temperatureMin: document.querySelector("#temperature-min"),
   },
   containers: {
     currentConditions: document.querySelector("#current-conditions-container"),
@@ -68,6 +70,14 @@ function renderWeatherData(data, units) {
 
   dom.weather.windspeed.textContent = Number.isFinite(data.windspeed)
     ? `${Math.round(data.windspeed)} ${speedUnit}`
+    : "--";
+
+  dom.weather.temperatureMax.textContent = Number.isFinite(data.temperatureMax)
+    ? `${Math.round(data.temperatureMax)}${tempUnit}`
+    : "--";
+
+  dom.weather.temperatureMin.textContent = Number.isFinite(data.temperatureMin)
+    ? `${Math.round(data.temperatureMin)}${tempUnit}`
     : "--";
 
   // Helpers

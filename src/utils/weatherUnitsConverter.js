@@ -5,6 +5,8 @@ function convertToImperial(weatherData) {
     temperature: toFahrenheit(weatherData.temperature),
     windspeed: toMph(weatherData.windspeed),
     feelslike: toFahrenheit(weatherData.feelslike),
+    temperatureMax: toFahrenheit(weatherData.temperatureMax),
+    temperatureMin: toFahrenheit(weatherData.temperatureMin),
   };
 }
 
