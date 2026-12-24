@@ -7,6 +7,8 @@ async function getWeatherData(location) {
     throw new Error("Incomplete weather data received.");
   }
 
+  console.log(jsonData);
+
   const dailyForecast = Array.isArray(jsonData.days)
     ? jsonData.days.slice(1, 6).map((day) => ({
         date: day.datetime ?? null,

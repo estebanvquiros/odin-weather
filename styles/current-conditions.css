@@ -70,6 +70,8 @@
   font-size: var(--font-size-8);
   font-weight: var(--font-weight-7);
   line-height: 1;
+
+  font-variant-numeric: tabular-nums;
 }
 
 #temperature-range-container {
@@ -90,6 +92,7 @@
 #temperature-max,
 #temperature-min {
   font-weight: var(--font-weight-5);
+  font-variant-numeric: tabular-nums;
 }
 
 #temperature-max {
@@ -105,7 +108,7 @@
   width: 100%;
 }
 
-#variables-section div {
+.variable-item {
   min-width: 0;
   padding: var(--size-3);
 
@@ -118,12 +121,12 @@
   border-radius: var(--radius-default);
 }
 
-/* Labels */
-#variables-section p:first-child {
+.variable-label {
   font-size: var(--font-size-0);
 }
 
 /* Variables */
-#variables-section p:nth-child(2) {
+.variable {
   font-weight: var(--font-weight-5);
+  font-variant-numeric: tabular-nums;
 }
