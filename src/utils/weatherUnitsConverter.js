@@ -7,16 +7,23 @@ function convertToImperial(weatherData) {
     feelslike: toFahrenheit(weatherData.feelslike),
     temperatureMax: toFahrenheit(weatherData.temperatureMax),
     temperatureMin: toFahrenheit(weatherData.temperatureMin),
+    dailyForecast: Array.isArray(weatherData.dailyForecast)
+      ? weatherData.dailyForecast.map((day) => ({
+          ...day,
+          tempMax: toFahrenheit(day.tempMax),
+          tempMin: toFahrenheit(day.tempMin),
+        }))
+      : [],
   };
 }
 
 function toMph(kmh) {
-  if (kmh == null) return null;
+  if (!Number.isFinite(kmh)) return null;
   return kmh * 0.621371;
 }
 
 function toFahrenheit(celsius) {
-  if (celsius == null) return null;
+  if (!Number.isFinite(celsius)) return null;
   return celsius * 1.8 + 32;
 }
 

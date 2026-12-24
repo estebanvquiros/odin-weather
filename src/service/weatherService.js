@@ -6,8 +6,18 @@ async function getWeatherData(location) {
   if (!jsonData?.currentConditions) {
     throw new Error("Incomplete weather data received.");
   }
+  console.log(jsonData.days);
 
-  console.log(jsonData);
+  const dailyForecast = Array.isArray(jsonData.days)
+    ? jsonData.days.slice(1, 6).map((day) => ({
+        date: day.datetime ?? null,
+        icon: day.icon ?? null,
+        tempMax: day.tempmax ?? null,
+        tempMin: day.tempmin ?? null,
+      }))
+    : [];
+
+  console.log(dailyForecast);
 
   return {
     location: jsonData.resolvedAddress ?? null,
@@ -20,6 +30,7 @@ async function getWeatherData(location) {
     windspeed: jsonData.currentConditions?.windspeed ?? null,
     pressure: jsonData.currentConditions?.pressure ?? null,
     icon: jsonData.currentConditions?.icon ?? null,
+    dailyForecast: dailyForecast,
   };
 }
 

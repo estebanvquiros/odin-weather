@@ -101,7 +101,7 @@
 #variables-section {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--size-3);
+  gap: var(--size-2);
   width: 100%;
 }
 
