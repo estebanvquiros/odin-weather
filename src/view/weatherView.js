@@ -92,13 +92,10 @@ function renderWeatherData(data, units) {
 async function renderWeatherIcon(iconName) {
   try {
     const iconModule = await import(`../assets/icons/${iconName}.svg`);
-    console.log(iconModule.default);
 
     const iconElement = document.createElement("img");
     iconElement.src = iconModule.default;
     dom.weather.icon.replaceChildren(iconElement);
-
-    console.log(iconElement);
   } catch {
     console.error("Cannot find a icon for current weather conditions");
     dom.weather.icon.replaceChildren();

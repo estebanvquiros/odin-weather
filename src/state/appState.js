@@ -24,7 +24,6 @@ function setCurrentWeatherUnits(newWeatherUnits) {
   }
   if (appState.weatherUnits === newWeatherUnits) return;
   appState.weatherUnits = newWeatherUnits;
-  console.log(`Selected units: ${getCurrentWeatherUnits()}`);
 }
 
 function getCurrentWeatherUnits() {
