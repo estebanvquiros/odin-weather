@@ -1,6 +1,6 @@
 import { getWeatherData } from "../service/weatherService.js";
 import {
-  clearCurrentWeatheData,
+  clearCurrentWeatherData,
   getCurrentWeatherData,
   getCurrentWeatherUnits,
   setCurrentWeatherData,
@@ -23,7 +23,7 @@ async function onSearch(location) {
     setCurrentWeatherData(weatherData);
     updateWeatherView(weatherData);
   } catch (error) {
-    clearCurrentWeatheData();
+    clearCurrentWeatherData();
     showErrorMessage(error.message);
   } finally {
     setLoadingStatus(false);
