@@ -17,7 +17,7 @@ async function getWeatherData(location) {
     : [];
 
   return {
-    location: jsonData.resolvedAddress ?? null,
+    location: jsonData.resolvedAddress || location,
     temperature: jsonData.currentConditions?.temp ?? null,
     temperatureMax: jsonData.days?.[0]?.tempmax ?? null,
     temperatureMin: jsonData.days?.[0]?.tempmin ?? null,
