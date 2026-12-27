@@ -14,6 +14,12 @@ function convertToImperial(weatherData) {
           tempMin: toFahrenheit(day.tempMin),
         }))
       : [],
+    hourlyForecast: Array.isArray(weatherData.hourlyForecast)
+      ? weatherData.hourlyForecast.map((hour) => ({
+          ...hour,
+          temperature: toFahrenheit(hour.temperature),
+        }))
+      : [],
   };
 }
 

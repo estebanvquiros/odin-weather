@@ -19,10 +19,12 @@ const dom = {
     temperatureMax: document.querySelector("#temperature-max"),
     temperatureMin: document.querySelector("#temperature-min"),
     dailyForecast: document.querySelector("#daily-forecast"),
+    hourlyForecast: document.querySelector("#hourly-forecast"),
   },
   containers: {
     currentConditions: document.querySelector("#current-conditions-container"),
     dailyForecast: document.querySelector("#daily-forecast-container"),
+    hourlyForecast: document.querySelector("#hourly-forecast-container"),
   },
   error: {
     container: document.querySelector("#error-container"),
@@ -86,6 +88,7 @@ function renderWeatherData(data, units) {
   hideErrorMessage();
   dom.containers.currentConditions.hidden = false;
   renderWeatherIcon(data.icon);
+  renderHourlyForecast(data.hourlyForecast);
   renderDailyForecast(data.dailyForecast);
 }
 
@@ -125,6 +128,48 @@ function renderActiveWeatherUnits(currentWeatherUnits) {
   });
 }
 
+async function renderHourlyForecast(forecast) {
+  const hourlyForecast = dom.weather.hourlyForecast;
+  hourlyForecast.replaceChildren();
+
+  if (!Array.isArray(forecast) || forecast.length === 0) {
+    dom.containers.hourlyForecast.hidden = true;
+    return;
+  }
+
+  dom.containers.hourlyForecast.hidden = false;
+
+  for (const hour of forecast) {
+    const forecastItem = document.createElement("div");
+    forecastItem.classList.add("forecast-item");
+
+    const hourLabel = document.createElement("p");
+    hourLabel.classList.add("forecast-item-label");
+    hourLabel.textContent = formatHour(hour.hour);
+
+    const icon = await getWeatherConditionsIconItem(hour.icon);
+
+    const details = document.createElement("div");
+    details.classList.add("forecast-item-details");
+
+    const temp = document.createElement("p");
+    temp.classList.add("hourly-forecast-temp");
+    temp.textContent = Number.isFinite(hour.temperature)
+      ? `${Math.round(hour.temperature)}°`
+      : "--";
+
+    const rainProbability = document.createElement("p");
+    rainProbability.classList.add("hourly-forecast-rain-probability");
+    rainProbability.textContent = Number.isFinite(hour.rainprob)
+      ? `${Math.round(hour.rainprob)}%`
+      : "--";
+
+    details.append(temp, rainProbability);
+    forecastItem.append(hourLabel, icon, details);
+    hourlyForecast.appendChild(forecastItem);
+  }
+}
+
 async function renderDailyForecast(forecast) {
   const dailyForecast = dom.weather.dailyForecast;
   dailyForecast.replaceChildren();
@@ -138,16 +183,16 @@ async function renderDailyForecast(forecast) {
 
   for (const day of forecast) {
     const forecastItem = document.createElement("div");
-    forecastItem.classList.add("daily-forecast-item");
+    forecastItem.classList.add("forecast-item");
 
     const dayLabel = document.createElement("p");
-    dayLabel.classList.add("daily-forecast-day");
+    dayLabel.classList.add("forecast-item-label");
     dayLabel.textContent = formatDayName(day.date);
 
     const icon = await getWeatherConditionsIconItem(day.icon);
 
     const temps = document.createElement("div");
-    temps.classList.add("daily-forecast-temps");
+    temps.classList.add("forecast-item-details");
 
     const maxTemp = document.createElement("p");
     maxTemp.classList.add("daily-forecast-max-temp");
@@ -166,6 +211,17 @@ async function renderDailyForecast(forecast) {
   }
 }
 
+function formatHour(timeString) {
+  if (typeof timeString !== "string") return "--";
+
+  const hour24 = Number(timeString.split(":")[0]);
+  if (Number.isNaN(hour24)) return "--";
+
+  const ampm = hour24 >= 12 ? "PM" : "AM";
+  const hour12 = hour24 % 12 || 12;
+  return `${hour12} ${ampm}`;
+}
+
 function formatDayName(dateString) {
   if (!dateString) return "--";
 
@@ -175,6 +231,8 @@ function formatDayName(dateString) {
 
 function showErrorMessage(message) {
   dom.containers.currentConditions.hidden = true;
+  dom.containers.hourlyForecast.hidden = true;
+  dom.containers.dailyForecast.hidden = true;
   dom.error.message.textContent = message;
   dom.error.container.hidden = false;
 }
@@ -190,6 +248,7 @@ function setLoadingStatus(isLoading) {
 
   if (isLoading) {
     hideErrorMessage();
+    dom.containers.hourlyForecast.hidden = true;
     dom.containers.currentConditions.hidden = true;
     dom.containers.dailyForecast.hidden = true;
     dom.loading.container.hidden = false;

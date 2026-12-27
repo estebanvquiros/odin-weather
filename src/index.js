@@ -3,7 +3,7 @@ import "../styles/global.css";
 import "../styles/header.css";
 import "../styles/loading.css";
 import "../styles/currentConditions.css";
-import "../styles/dailyForecast.css";
+import "../styles/forecast.css";
 import { bindEvents } from "./view/weatherView.js";
 import { onSearch, onUnitsChange } from "./controller/weatherController.js";
 

@@ -4,7 +4,7 @@ async function fetchWeatherData(location) {
   );
 
   url.searchParams.append("unitGroup", "metric");
-  url.searchParams.append("include", "current,days");
+  url.searchParams.append("include", "current,days,hours");
   url.searchParams.append("contentType", "json");
 
   const response = await fetch(url);

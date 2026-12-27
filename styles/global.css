@@ -32,6 +32,7 @@ body {
   min-height: 100dvh;
   margin-inline: auto;
   padding-inline: var(--size-6);
+  padding-block: var(--size-7);
 
   display: flex;
   flex-direction: column;
