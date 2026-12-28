@@ -39,29 +39,38 @@ function getDailyForecast(jsonData) {
 }
 
 function getHourlyForecast(jsonData) {
-  const currentTime = jsonData.currentConditions?.datetime;
-  if (!currentTime) return [];
+  const currentTime = jsonData?.currentConditions?.datetime;
+  if (typeof currentTime !== "string") return [];
 
   const todayHours = Array.isArray(jsonData.days?.[0]?.hours)
-    ? jsonData.days[0].hours.filter((hour) => hour.datetime > currentTime) // Gets only the remaining hours of the day
+    ? jsonData.days[0].hours.filter(
+        (hour) =>
+          // Gets only the remaining hours of the day
+          typeof hour?.datetime === "string" && hour.datetime > currentTime,
+      )
     : [];
 
   const tomorrowHours = Array.isArray(jsonData.days?.[1]?.hours)
-    ? jsonData.days[1].hours
+    ? jsonData.days[1].hours.filter(
+        (hour) => typeof hour?.datetime === "string",
+      )
     : [];
 
   // The distance between hours forecast
   const hoursDistance = 2;
 
-  return [...todayHours, ...tomorrowHours]
-    .filter((_, i) => i % hoursDistance === hoursDistance - 1)
-    .slice(0, 6)
-    .map((hour) => ({
-      hour: hour.datetime ?? null,
-      icon: hour.icon ?? null,
-      temperature: hour.temp ?? null,
-      rainprob: hour.precipprob ?? null,
-    }));
+  const sampledHours = [...todayHours, ...tomorrowHours].filter(
+    (_, i) => i % hoursDistance === hoursDistance - 1,
+  );
+
+  return sampledHours.length >= 6
+    ? sampledHours.slice(0, 6).map((hour) => ({
+        hour: hour.datetime,
+        icon: hour.icon ?? null,
+        temperature: hour.temp ?? null,
+        rainprob: hour.precipprob ?? null,
+      }))
+    : [];
 }
 
 export { getWeatherData };
