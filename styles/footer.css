@@ -1,0 +1,17 @@
+#footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#attribution {
+  font-size: var(--font-size-0);
+}
+
+#attribution a {
+  color: var(--color-primary-10);
+}
+
+#attribution a:hover {
+  text-decoration: underline;
+}

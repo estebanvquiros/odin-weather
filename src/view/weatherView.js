@@ -27,6 +27,7 @@ const dom = {
     currentConditions: document.querySelector("#current-conditions-container"),
     dailyForecast: document.querySelector("#daily-forecast-container"),
     hourlyForecast: document.querySelector("#hourly-forecast-container"),
+    footer: document.querySelector("#footer"),
   },
   error: {
     container: document.querySelector("#error-container"),
@@ -88,6 +89,7 @@ function renderWeatherData(data, units) {
 
   // Helpers
   hideErrorMessage();
+  dom.containers.footer.hidden = false;
   dom.containers.currentConditions.hidden = false;
   renderWeatherIcon(data.icon);
   renderHourlyForecast(data.hourlyForecast);
@@ -220,6 +222,7 @@ function formatDayName(dateString) {
 }
 
 function showErrorMessage(message) {
+  dom.containers.footer.hidden = true;
   dom.containers.currentConditions.hidden = true;
   dom.containers.hourlyForecast.hidden = true;
   dom.containers.dailyForecast.hidden = true;
@@ -238,6 +241,7 @@ function setLoadingStatus(isLoading) {
 
   if (isLoading) {
     hideErrorMessage();
+    dom.containers.footer.hidden = true;
     dom.containers.hourlyForecast.hidden = true;
     dom.containers.currentConditions.hidden = true;
     dom.containers.dailyForecast.hidden = true;
