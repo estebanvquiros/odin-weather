@@ -91,17 +91,17 @@ function renderWeatherData(data, units) {
   hideErrorMessage();
   dom.containers.footer.hidden = false;
   dom.containers.currentConditions.hidden = false;
-  renderWeatherIcon(data.icon);
+  renderWeatherIcon(data.icon, data.conditions);
   renderHourlyForecast(data.hourlyForecast);
   renderDailyForecast(data.dailyForecast);
 }
 
-async function renderWeatherIcon(iconName) {
-  const iconItem = await getWeatherConditionsIconItem(iconName);
+async function renderWeatherIcon(iconName, conditions) {
+  const iconItem = await getWeatherConditionsIconItem(iconName, conditions);
   dom.weather.icon.replaceChildren(iconItem);
 }
 
-async function getWeatherConditionsIconItem(iconName) {
+async function getWeatherConditionsIconItem(iconName, conditions) {
   const iconItem = document.createElement("img");
   try {
     const iconModule = await import(`../assets/icons/${iconName}.svg`);
@@ -109,6 +109,13 @@ async function getWeatherConditionsIconItem(iconName) {
   } catch {
     iconItem.src = FALLBACK_ICON;
   }
+
+  const iconDescription = conditions || iconName;
+  if (iconDescription) {
+    iconItem.title = iconDescription;
+    iconItem.alt = iconDescription;
+  }
+
   return iconItem;
 }
 
@@ -139,7 +146,7 @@ async function renderHourlyForecast(forecast) {
     hourLabel.classList.add("forecast-item-label");
     hourLabel.textContent = formatHour(hour.hour);
 
-    const icon = await getWeatherConditionsIconItem(hour.icon);
+    const icon = await getWeatherConditionsIconItem(hour.icon, hour.conditions);
 
     const details = document.createElement("div");
     details.classList.add("forecast-item-details");
@@ -181,7 +188,7 @@ async function renderDailyForecast(forecast) {
     dayLabel.classList.add("forecast-item-label");
     dayLabel.textContent = formatDayName(day.date);
 
-    const icon = await getWeatherConditionsIconItem(day.icon);
+    const icon = await getWeatherConditionsIconItem(day.icon, day.conditions);
 
     const temps = document.createElement("div");
     temps.classList.add("forecast-item-details");

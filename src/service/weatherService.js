@@ -34,6 +34,7 @@ function getDailyForecast(jsonData) {
         icon: day.icon ?? null,
         tempMax: day.tempmax ?? null,
         tempMin: day.tempmin ?? null,
+        conditions: day.conditions ?? null,
       }))
     : [];
 }
@@ -69,6 +70,7 @@ function getHourlyForecast(jsonData) {
         icon: hour.icon ?? null,
         temperature: hour.temp ?? null,
         rainprob: hour.precipprob ?? null,
+        conditions: hour.conditions ?? null,
       }))
     : [];
 }
