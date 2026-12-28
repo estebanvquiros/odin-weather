@@ -1,3 +1,5 @@
+import FALLBACK_ICON from "../assets/icons/cloudy.svg";
+
 const dom = {
   search: {
     form: document.querySelector("#location-form"),
@@ -93,31 +95,19 @@ function renderWeatherData(data, units) {
 }
 
 async function renderWeatherIcon(iconName) {
-  try {
-    const iconModule = await import(`../assets/icons/${iconName}.svg`);
-
-    const iconElement = document.createElement("img");
-    iconElement.src = iconModule.default;
-    dom.weather.icon.replaceChildren(iconElement);
-  } catch {
-    console.error("Cannot find a icon for current weather conditions");
-    dom.weather.icon.replaceChildren();
-  }
+  const iconItem = await getWeatherConditionsIconItem(iconName);
+  dom.weather.icon.replaceChildren(iconItem);
 }
 
 async function getWeatherConditionsIconItem(iconName) {
-  if (!iconName) return null;
+  const iconItem = document.createElement("img");
   try {
     const iconModule = await import(`../assets/icons/${iconName}.svg`);
-
-    const iconItem = document.createElement("img");
     iconItem.src = iconModule.default;
-
-    return iconItem;
   } catch {
-    console.error(`Cannot find a icon for ${iconName}.svg`);
-    return null;
+    iconItem.src = FALLBACK_ICON;
   }
+  return iconItem;
 }
 
 function renderActiveWeatherUnits(currentWeatherUnits) {
