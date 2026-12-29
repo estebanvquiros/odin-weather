@@ -214,12 +214,8 @@ async function renderDailyForecast(forecast) {
 function formatHour(timeString) {
   if (typeof timeString !== "string") return "--";
 
-  const hour24 = Number(timeString.split(":")[0]);
-  if (Number.isNaN(hour24)) return "--";
-
-  const ampm = hour24 >= 12 ? "PM" : "AM";
-  const hour12 = hour24 % 12 || 12;
-  return `${hour12} ${ampm}`;
+  const match = timeString.match(/^([01]\d|2[0-3]):[0-5]\d/);
+  return match ? match[0] : "--";
 }
 
 function formatDayName(dateString) {
