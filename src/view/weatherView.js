@@ -226,7 +226,10 @@ function formatDayName(dateString) {
   if (!dateString) return "--";
 
   const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", { weekday: "short" });
+  return date.toLocaleDateString("en-US", {
+    weekday: "short",
+    timeZone: "UTC",
+  });
 }
 
 function setErrorState(message, isInputError = false) {
