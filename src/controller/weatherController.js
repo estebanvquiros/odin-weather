@@ -8,25 +8,32 @@ import {
 } from "../state/appState.js";
 import { convertToImperial } from "../utils/weatherUnitsConverter.js";
 import {
+  clearInputField,
   renderActiveWeatherUnits,
   renderWeatherData,
-  setLoadingStatus,
-  showErrorMessage,
+  setLoadingState,
+  setErrorState,
 } from "../view/weatherView.js";
 
 async function onSearch(location) {
-  if (!location) return;
+  const cleanLocation = location.trim();
+  if (cleanLocation === "") {
+    setErrorState("Please enter a city name.", true);
+    clearInputField();
+    return;
+  }
 
   try {
-    setLoadingStatus(true);
-    const weatherData = await getWeatherData(location);
+    setLoadingState(true);
+    const weatherData = await getWeatherData(cleanLocation);
     setCurrentWeatherData(weatherData);
     updateWeatherView(weatherData);
   } catch (error) {
     clearCurrentWeatherData();
-    showErrorMessage(error.message);
+    setLoadingState(false);
+    setErrorState(error.message, Boolean(error.isInputError));
   } finally {
-    setLoadingStatus(false);
+    setLoadingState(false);
   }
 }
 

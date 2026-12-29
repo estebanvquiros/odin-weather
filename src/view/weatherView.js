@@ -50,6 +50,7 @@ function bindEvents({ onSearch, onUnitsChange }) {
     if (button.classList.contains("active")) return;
     onUnitsChange(button.dataset.units);
   });
+  dom.search.input.addEventListener("input", clearErrorState);
 }
 
 function renderWeatherData(data, units) {
@@ -88,7 +89,7 @@ function renderWeatherData(data, units) {
     : "--";
 
   // Helpers
-  hideErrorMessage();
+  clearErrorState();
   dom.containers.footer.hidden = false;
   dom.containers.currentConditions.hidden = false;
   renderWeatherIcon(data.icon, data.conditions);
@@ -228,26 +229,40 @@ function formatDayName(dateString) {
   return date.toLocaleDateString("en-US", { weekday: "short" });
 }
 
-function showErrorMessage(message) {
-  dom.containers.footer.hidden = true;
+function setErrorState(message, isInputError = false) {
+  // Hide all content
   dom.containers.currentConditions.hidden = true;
   dom.containers.hourlyForecast.hidden = true;
   dom.containers.dailyForecast.hidden = true;
+  dom.containers.footer.hidden = true;
+
+  // Show the error message
   dom.error.message.textContent = message;
   dom.error.container.hidden = false;
+
+  // Highlight the input field
+  dom.search.input.classList.toggle("input-error", isInputError);
+  if (isInputError) {
+    dom.search.input.focus();
+  }
 }
 
-function hideErrorMessage() {
+function clearErrorState() {
   dom.error.container.hidden = true;
+  dom.search.input.classList.remove("input-error");
 }
 
-function setLoadingStatus(isLoading) {
+function clearInputField() {
+  dom.search.input.value = "";
+}
+
+function setLoadingState(isLoading) {
   dom.search.input.disabled = isLoading;
   dom.search.button.disabled = isLoading;
   dom.units.buttons.forEach((button) => (button.disabled = isLoading));
 
   if (isLoading) {
-    hideErrorMessage();
+    clearErrorState();
     dom.containers.footer.hidden = true;
     dom.containers.hourlyForecast.hidden = true;
     dom.containers.currentConditions.hidden = true;
@@ -263,6 +278,7 @@ export {
   bindEvents,
   renderWeatherData,
   renderActiveWeatherUnits,
-  showErrorMessage,
-  setLoadingStatus,
+  setErrorState,
+  setLoadingState,
+  clearInputField,
 };

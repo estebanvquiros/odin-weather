@@ -11,7 +11,9 @@ async function fetchWeatherData(location) {
 
   if (!response.ok) {
     if (response.status === 400) {
-      throw new Error(`Could not find weather data for "${location}"`);
+      const error = new Error(`Could not find weather data for "${location}"`);
+      error.isInputError = true;
+      throw error;
     }
     if (response.status === 429) {
       throw new Error("Too many requests. Please try again in a moment");

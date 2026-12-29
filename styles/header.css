@@ -84,10 +84,25 @@
   border: var(--border-size-1) solid var(--gray-4);
   padding-inline: var(--size-2);
   background-color: var(--gray-0);
+  outline: none;
+}
+
+#location-input:focus {
+  border: var(--border-size-1) solid var(--color-primary-10);
+  box-shadow: 0 0 0 1px var(--color-primary-10);
 }
 
 #location-input:disabled {
   background-color: var(--gray-2);
+}
+
+#location-input.input-error {
+  border: var(--border-size-1) solid var(--red-5);
+}
+
+#location-input.input-error:focus {
+  border: var(--border-size-1) solid var(--red-5);
+  box-shadow: 0 0 0 1px var(--red-5);
 }
 
 #search-button {
