@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkwebpack_template=self.webpackChunkwebpack_template||[]).push([[505],{505(e,p,a){e.exports=a.p+"a917b111f11bd1e967cf.svg"}}]);
